@@ -6,12 +6,13 @@
 - [x] Separar configurações de personagens, frutas, ilhas e chefes em módulos.
 - [x] Definir cinco regiões e um chefe associado a cada uma.
 - [x] Criar regra de uma Akuma no Mi por personagem.
-- [ ] Migrar o rig articulado original, com animações, mantendo seus controles.
+- [x] Migrar a primeira versão do rig articulado: corpo segmentado, rosto, braços e pernas.
 - [ ] Migrar os construtores originais das cinco ilhas e seus detalhes exclusivos.
 
 ## Fase 1 — Vertical slice
 - [ ] Restaurar câmera orbital/olhar com mouse e controles mobile do protótipo.
-- [ ] Integrar rig de personagem e animações do original.
+- [x] Integrar rig articulado e animação procedural de caminhada/corrida.
+- [ ] Migrar animações avançadas de pulo, queda, esquiva, ataques e habilidades.
 - [ ] Migrar combate corpo a corpo, combos e habilidades de fruta.
 - [ ] Implementar chefes com modelos, IA, ataques, barra de vida e recompensa.
 - [ ] Implementar exploração entre ilhas via portos/barcos.
