@@ -1,20 +1,25 @@
 # Roadmap
+
 ## Fase 0 — Fundação
 - [x] Criar repositório e branch de desenvolvimento.
-- [x] Definir Three.js como renderizador inicial.
-- [ ] Migrar o protótipo 3D original preservando ilhas, personagens, animações, câmera e efeitos.
-- [ ] Substituir ondas por encontros de chefes por região.
+- [x] Configurar Vite e Three.js.
+- [x] Separar configurações de personagens, frutas, ilhas e chefes em módulos.
+- [x] Definir cinco regiões e um chefe associado a cada uma.
+- [x] Criar regra de uma Akuma no Mi por personagem.
+- [ ] Migrar o rig articulado original, com animações, mantendo seus controles.
+- [ ] Migrar os construtores originais das cinco ilhas e seus detalhes exclusivos.
 
 ## Fase 1 — Vertical slice
-- [ ] Uma ilha completa e explorável.
-- [ ] Personagem articulado e câmera estável.
-- [ ] Combate e um chefe com estados e barra de vida.
-- [ ] HUD, inventário e salvamento local de teste.
+- [ ] Restaurar câmera orbital/olhar com mouse e controles mobile do protótipo.
+- [ ] Integrar rig de personagem e animações do original.
+- [ ] Migrar combate corpo a corpo, combos e habilidades de fruta.
+- [ ] Implementar chefes com modelos, IA, ataques, barra de vida e recompensa.
+- [ ] Implementar exploração entre ilhas via portos/barcos.
 
 ## Fase 2 — Sistemas
 - [ ] Criador de personagem.
 - [ ] Facções: piratas e marinheiros.
-- [ ] Frutas encontradas no mundo; limite de uma fruta por personagem.
+- [ ] Frutas encontradas no mundo e regra fatal da segunda fruta.
 - [ ] Missões, NPCs, economia e progressão.
 
 ## Fase 3 — Mundo online
