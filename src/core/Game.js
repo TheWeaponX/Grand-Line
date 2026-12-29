@@ -98,7 +98,7 @@ export class Game {
     }
     this.scene.add(island);
     this.activeIsland = config;
-    this.bosses.enterRegion(config.boss);
+    this.bosses.enterRegion(config.id);
     const label = document.querySelector('#island-name');
     if (label) label.textContent = config.name;
   }
