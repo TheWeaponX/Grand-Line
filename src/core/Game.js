@@ -3,6 +3,7 @@ import { ISLANDS } from '../data/islands.js';
 import { BOSSES } from '../data/bosses.js';
 import { CHARACTERS } from '../data/characters.js';
 import { BossSystem } from '../systems/BossSystem.js';
+import { createCharacterRig, animateCharacterRig } from '../entities/CharacterRig.js';
 
 const ISLAND_ORDER = Object.keys(ISLANDS);
 
@@ -27,6 +28,8 @@ export class Game {
     this.currentIslandId = null;
     this.islandGroup = null;
     this.player = null;
+    this.playerRig = null;
+    this.playerMotion = { mode: 'idle', speed: 0 };
     this.bosses = new BossSystem(BOSSES);
     this.character = CHARACTERS[0];
     this.onResize = () => this.resize();
@@ -70,19 +73,10 @@ export class Game {
   }
 
   createPlayer() {
-    this.player = new THREE.Group();
-    const material = new THREE.MeshToonMaterial({ color: this.character.color.shirt });
-    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.5, 6, 14), material);
-    torso.position.y = 1.35;
-    torso.castShadow = true;
-    this.player.add(torso);
-    const head = new THREE.Mesh(
-      new THREE.SphereGeometry(0.27, 16, 12),
-      new THREE.MeshToonMaterial({ color: this.character.color.skin })
-    );
-    head.position.y = 2.05;
-    head.castShadow = true;
-    this.player.add(head);
+    this.playerRig = createCharacterRig(this.character);
+    this.player = this.playerRig.root;
+    this.player.position.set(0, 0, 9);
+    this.player.rotation.y = Math.PI;
     this.scene.add(this.player);
   }
 
@@ -173,11 +167,26 @@ export class Game {
     if (!this.running) return;
     requestAnimationFrame(() => this.loop());
     const dt = Math.min(this.clock.getDelta(), 0.05);
-    const speed = 9.5 * dt;
-    if (this.keys.has('KeyW')) this.player.position.z -= speed;
-    if (this.keys.has('KeyS')) this.player.position.z += speed;
-    if (this.keys.has('KeyA')) this.player.position.x -= speed;
-    if (this.keys.has('KeyD')) this.player.position.x += speed;
+    const movingForward = this.keys.has('KeyW');
+    const movingBackward = this.keys.has('KeyS');
+    const movingLeft = this.keys.has('KeyA');
+    const movingRight = this.keys.has('KeyD');
+    const moving = movingForward || movingBackward || movingLeft || movingRight;
+    const running = this.keys.has('ShiftLeft') || this.keys.has('ShiftRight');
+    const speed = (running ? 15 : 9.5) * dt;
+    const direction = new THREE.Vector3(
+      Number(movingRight) - Number(movingLeft),
+      0,
+      Number(movingBackward) - Number(movingForward)
+    );
+    if (direction.lengthSq() > 0) {
+      direction.normalize();
+      this.player.position.addScaledVector(direction, speed);
+      this.player.rotation.y = Math.atan2(direction.x, direction.z);
+    }
+    this.playerMotion.mode = moving ? (running ? 'run' : 'walk') : 'idle';
+    this.playerMotion.speed = moving ? (running ? 15 : 9.5) : 0;
+    animateCharacterRig(this.playerRig, this.clock.elapsedTime, dt, this.playerMotion);
     const target = new THREE.Vector3(this.player.position.x, 8, this.player.position.z + 13);
     this.camera.position.lerp(target, 1 - Math.exp(-5 * dt));
     this.camera.lookAt(this.player.position.x, 1, this.player.position.z);
