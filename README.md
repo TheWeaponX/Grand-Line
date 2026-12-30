@@ -35,6 +35,12 @@ O deploy automático está configurado para a branch `dev` usando GitHub Pages. 
 
 Cada novo push em `dev` dispara uma nova publicação.
 
+## Reconstrução baseada no protótipo original
+
+O protótipo original foi recuperado como referência: `one_piece_3d_boss_test.html` (2.751 linhas). A prioridade mudou: preservar e migrar essa experiência, em vez de continuar expandindo a demo simplificada criada depois. O plano de migração e os critérios de validação estão em [docs/REBUILD_PLAN.md](docs/REBUILD_PLAN.md).
+
+A refatoração ainda não foi concluída e a versão modular atual não deve ser considerada equivalente ao protótipo original.
+
 ## Estado real
 Esta branch contém a fundação modular, os dados extraídos do protótipo e a primeira migração do personagem articulado. O personagem agora tem cabeça, rosto, tronco, braços, mãos, pernas e animação procedural básica de caminhada/corrida. Ainda faltam os construtores exclusivos das ilhas, combate completo, habilidades, inimigos visuais e controles avançados. Não há multiplayer implementado.
 
