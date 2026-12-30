@@ -27,6 +27,14 @@ Abra o endereço local exibido pelo Vite (normalmente `http://localhost:5173`). 
 - `styles`: interface.
 - `docs`: arquitetura e roadmap.
 
+## Jogar pelo navegador
+
+O deploy automático está configurado para a branch `dev` usando GitHub Pages. Após habilitar Pages com a fonte **GitHub Actions** nas configurações do repositório e a primeira execução terminar com sucesso, o jogo ficará disponível em:
+
+`https://theweaponx.github.io/Grand-Line/`
+
+Cada novo push em `dev` dispara uma nova publicação.
+
 ## Estado real
 Esta branch contém a fundação modular, os dados extraídos do protótipo e a primeira migração do personagem articulado. O personagem agora tem cabeça, rosto, tronco, braços, mãos, pernas e animação procedural básica de caminhada/corrida. Ainda faltam os construtores exclusivos das ilhas, combate completo, habilidades, inimigos visuais e controles avançados. Não há multiplayer implementado.
 
